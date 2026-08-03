@@ -2,7 +2,9 @@
 //  NamazVaktiApp.swift
 //  NamazVakti
 //
-//  Created by Emrah Atalay on 3.08.2026.
+//  Composition root. Builds the SwiftData container and the shared services /
+//  view models, then injects them into both the desktop window and the menu
+//  bar extra so they share a single source of truth.
 //
 
 import SwiftUI
@@ -10,23 +12,76 @@ import SwiftData
 
 @main
 struct NamazVaktiApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    /// Identifier used to open the main window from the menu bar.
+    static let mainWindowID = "main"
 
+    private let modelContainer: ModelContainer
+
+    @State private var locationStore: LocationStore
+    @State private var repository: PrayerTimesRepository
+    @State private var notifications: NotificationScheduler
+    @State private var prayerViewModel: PrayerTimesViewModel
+
+    init() {
+        let container: ModelContainer
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            container = try ModelContainer(for: PrayerDay.self)
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
-    }()
+        modelContainer = container
+
+        let service = URLSessionEzanVaktiService()
+        let store = LocationStore()
+        let repo = PrayerTimesRepository(modelContext: container.mainContext, service: service)
+        let notif = NotificationScheduler()
+
+        _locationStore = State(initialValue: store)
+        _repository = State(initialValue: repo)
+        _notifications = State(initialValue: notif)
+        _prayerViewModel = State(initialValue: PrayerTimesViewModel(
+            repository: repo,
+            locationStore: store,
+            notifications: notif
+        ))
+    }
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        WindowGroup(id: Self.mainWindowID) {
+            RootView()
+                .sharedEnvironment(locationStore, repository, prayerViewModel)
+                .task {
+                    await notifications.requestAuthorization()
+                    await prayerViewModel.load()
+                }
         }
-        .modelContainer(sharedModelContainer)
+        // Guarantee the window is presented at launch even when the previous
+        // session left no restorable window state (the menu bar scene would
+        // otherwise satisfy launch on its own).
+        .defaultLaunchBehavior(.presented)
+        .modelContainer(modelContainer)
+
+        MenuBarExtra {
+            MenuBarContentView()
+                .sharedEnvironment(locationStore, repository, prayerViewModel)
+        } label: {
+            MenuBarLabelView()
+                .environment(prayerViewModel)
+        }
+        .menuBarExtraStyle(.window)
+    }
+}
+
+private extension View {
+    /// Injects the objects that both scenes depend on.
+    func sharedEnvironment(
+        _ store: LocationStore,
+        _ repository: PrayerTimesRepository,
+        _ prayerViewModel: PrayerTimesViewModel
+    ) -> some View {
+        self
+            .environment(store)
+            .environment(repository)
+            .environment(prayerViewModel)
     }
 }
