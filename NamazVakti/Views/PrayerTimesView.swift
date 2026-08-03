@@ -167,7 +167,9 @@ private struct MonthlyRowView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     PrayerTimesView()
         .previewEnvironment()
 }
+#endif

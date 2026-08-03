@@ -36,6 +36,7 @@ struct RootView: View {
     }
 }
 
+#if DEBUG
 #Preview("Ana Akış") {
     RootView()
         .previewEnvironment()
@@ -45,3 +46,4 @@ struct RootView: View {
     RootView()
         .previewEnvironment(hasLocation: false)
 }
+#endif

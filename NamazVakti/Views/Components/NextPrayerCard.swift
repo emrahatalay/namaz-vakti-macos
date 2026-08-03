@@ -58,6 +58,7 @@ struct NextPrayerCard: View {
     }
 }
 
+#if DEBUG
 #Preview("Dolu Kart") {
     @Previewable @State var environment = PreviewEnvironment()
     NextPrayerCard(viewModel: environment.viewModel, now: .now)
@@ -72,3 +73,4 @@ struct NextPrayerCard: View {
         .padding(24)
         .frame(width: 380)
 }
+#endif

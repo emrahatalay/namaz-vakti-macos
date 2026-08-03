@@ -58,6 +58,7 @@ final class MenuBarIconCache {
     }
 }
 
+#if DEBUG
 #Preview("Simge") {
     MenuBarLabelView()
         .previewEnvironment()
@@ -86,3 +87,4 @@ private struct MenuBarIconScalePreview: View {
         .padding()
     }
 }
+#endif

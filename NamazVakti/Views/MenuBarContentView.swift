@@ -90,7 +90,9 @@ struct MenuBarContentView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     MenuBarContentView()
         .previewEnvironment()
 }
+#endif

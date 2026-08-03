@@ -178,6 +178,7 @@ struct LocationPickerView: View {
     }
 }
 
+#if DEBUG
 #Preview("İlk Kurulum") {
     LocationPickerView()
         .previewEnvironment(hasLocation: false)
@@ -187,3 +188,4 @@ struct LocationPickerView: View {
     LocationPickerView(isChange: true)
         .previewEnvironment()
 }
+#endif

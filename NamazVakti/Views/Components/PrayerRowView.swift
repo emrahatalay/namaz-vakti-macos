@@ -41,6 +41,7 @@ struct PrayerRowView: View {
     }
 }
 
+#if DEBUG
 #Preview("Aktif ve Pasif Satırlar") {
     VStack(spacing: 2) {
         PrayerRowView(marker: PreviewData.sampleMarker, isActive: true)
@@ -52,3 +53,4 @@ struct PrayerRowView: View {
     .padding()
     .frame(width: 300)
 }
+#endif
