@@ -2,10 +2,12 @@
 //  NotificationScheduler.swift
 //  NamazVakti
 //
-//  Requests notification permission and schedules a local notification for each
-//  upcoming prayer time. Sunrise (`gunes`) is skipped. Rescheduling clears the
-//  app's previously scheduled requests so the pending set always reflects the
-//  freshest cache.
+//  Requests notification permission and schedules local notifications for
+//  upcoming prayer times according to the user's `NotificationPreferences`:
+//  per-prayer toggles, optional sound, and an optional early reminder fired a
+//  few minutes before each marker. Rescheduling clears the app's previously
+//  scheduled requests so the pending set always reflects the freshest cache
+//  and settings.
 //
 
 import Foundation
@@ -14,8 +16,8 @@ import UserNotifications
 @MainActor
 final class NotificationScheduler {
     private let center: UNUserNotificationCenter
-    /// Cap on pending requests. iOS/macOS allow 64; we stay well under.
-    private let maxScheduled = 40
+    /// Cap on pending requests. iOS/macOS allow 64; we stay under.
+    private let maxScheduled = 60
 
     /// Notification APIs are unavailable in the Xcode preview process and can
     /// crash it, so all entry points bail out there.
@@ -31,41 +33,80 @@ final class NotificationScheduler {
         _ = try? await center.requestAuthorization(options: [.alert, .sound])
     }
 
-    /// Replaces all scheduled prayer notifications with ones derived from `days`.
-    func reschedule(from days: [PrayerDay]) async {
+    /// Current system permission state, for display in Settings.
+    func authorizationStatus() async -> UNAuthorizationStatus {
+        guard !isPreview else { return .notDetermined }
+        return await center.notificationSettings().authorizationStatus
+    }
+
+    /// Replaces all scheduled prayer notifications with ones derived from
+    /// `days`, honouring the user's preferences.
+    func reschedule(from days: [PrayerDay], preferences: NotificationPreferences) async {
         guard !isPreview else { return }
+
+        center.removeAllPendingNotificationRequests()
+
+        guard preferences.enabled, !preferences.enabledPrayers.isEmpty else { return }
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized
                 || settings.authorizationStatus == .provisional else { return }
 
-        center.removeAllPendingNotificationRequests()
-
         let now = Date.now
-        var scheduled = 0
+        var pending: [(date: Date, request: UNNotificationRequest)] = []
 
         for day in days {
-            for prayer in Prayer.allCases where prayer.triggersNotification {
-                guard scheduled < maxScheduled else { return }
+            for prayer in Prayer.allCases where preferences.enabledPrayers.contains(prayer) {
                 guard let fireDate = day.time(for: prayer), fireDate > now else { continue }
+                let rawTime = day.rawTime(for: prayer)
 
-                let content = UNMutableNotificationContent()
-                content.title = prayer.displayName
-                content.body = "\(prayer.displayName) vakti girdi (\(day.rawTime(for: prayer)))."
-                content.sound = .default
-
-                let components = Calendar.current.dateComponents(
-                    [.year, .month, .day, .hour, .minute],
-                    from: fireDate
-                )
-                let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-                let request = UNNotificationRequest(
+                pending.append((fireDate, makeRequest(
                     identifier: "\(day.dayID)-\(prayer.rawValue)",
-                    content: content,
-                    trigger: trigger
-                )
-                try? await center.add(request)
-                scheduled += 1
+                    title: prayer.displayName,
+                    body: "\(prayer.displayName) vakti girdi (\(rawTime)).",
+                    fireDate: fireDate,
+                    withSound: preferences.soundEnabled
+                )))
+
+                if let minutes = preferences.reminderMinutes {
+                    let reminderDate = fireDate.addingTimeInterval(TimeInterval(-minutes * 60))
+                    guard reminderDate > now else { continue }
+                    pending.append((reminderDate, makeRequest(
+                        identifier: "\(day.dayID)-\(prayer.rawValue)-reminder",
+                        title: "\(prayer.displayName) yaklaşıyor",
+                        body: "\(prayer.displayName) vaktine \(minutes) dakika kaldı (\(rawTime)).",
+                        fireDate: reminderDate,
+                        withSound: preferences.soundEnabled
+                    )))
+                }
             }
         }
+
+        // Nearest notifications first so the cap trims the far future, not
+        // the next few days.
+        for (_, request) in pending.sorted(by: { $0.date < $1.date }).prefix(maxScheduled) {
+            try? await center.add(request)
+        }
+    }
+
+    private func makeRequest(
+        identifier: String,
+        title: String,
+        body: String,
+        fireDate: Date,
+        withSound: Bool
+    ) -> UNNotificationRequest {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        if withSound {
+            content.sound = .default
+        }
+
+        let components = Calendar.current.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: fireDate
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+        return UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
     }
 }
