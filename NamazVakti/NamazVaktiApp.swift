@@ -18,6 +18,7 @@ struct NamazVaktiApp: App {
     private let modelContainer: ModelContainer
 
     @State private var locationStore: LocationStore
+    @State private var settingsStore: SettingsStore
     @State private var repository: PrayerTimesRepository
     @State private var notifications: NotificationScheduler
     @State private var prayerViewModel: PrayerTimesViewModel
@@ -33,23 +34,26 @@ struct NamazVaktiApp: App {
 
         let service = URLSessionEzanVaktiService()
         let store = LocationStore()
+        let settings = SettingsStore()
         let repo = PrayerTimesRepository(modelContext: container.mainContext, service: service)
         let notif = NotificationScheduler()
 
         _locationStore = State(initialValue: store)
+        _settingsStore = State(initialValue: settings)
         _repository = State(initialValue: repo)
         _notifications = State(initialValue: notif)
         _prayerViewModel = State(initialValue: PrayerTimesViewModel(
             repository: repo,
             locationStore: store,
-            notifications: notif
+            notifications: notif,
+            settings: settings
         ))
     }
 
     var body: some Scene {
         WindowGroup(id: Self.mainWindowID) {
             RootView()
-                .sharedEnvironment(locationStore, repository, prayerViewModel)
+                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel)
                 .task {
                     await notifications.requestAuthorization()
                     await prayerViewModel.load()
@@ -63,7 +67,7 @@ struct NamazVaktiApp: App {
 
         MenuBarExtra {
             MenuBarContentView()
-                .sharedEnvironment(locationStore, repository, prayerViewModel)
+                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel)
         } label: {
             MenuBarLabelView()
                 .environment(prayerViewModel)
@@ -76,11 +80,13 @@ private extension View {
     /// Injects the objects that both scenes depend on.
     func sharedEnvironment(
         _ store: LocationStore,
+        _ settings: SettingsStore,
         _ repository: PrayerTimesRepository,
         _ prayerViewModel: PrayerTimesViewModel
     ) -> some View {
         self
             .environment(store)
+            .environment(settings)
             .environment(repository)
             .environment(prayerViewModel)
     }

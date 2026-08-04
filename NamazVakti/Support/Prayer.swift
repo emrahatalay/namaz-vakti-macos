@@ -3,7 +3,7 @@
 //  NamazVakti
 //
 //  The six daily time markers reported by the API. `gunes` (sunrise) is shown
-//  for information but is not a prayer, so it never triggers a notification.
+//  for information but is not a prayer, so its notification is off by default.
 //
 
 import Foundation
@@ -43,9 +43,9 @@ enum Prayer: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Whether a notification should fire when this marker begins.
-    /// Sunrise is informational only.
-    var triggersNotification: Bool {
+    /// Whether notifications for this marker are on by default. Sunrise is
+    /// informational, so it starts off; the user can enable it in Settings.
+    var notifiesByDefault: Bool {
         self != .gunes
     }
 }

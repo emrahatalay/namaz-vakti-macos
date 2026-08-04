@@ -57,11 +57,13 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle("Vakitten önce hatırlat", isOn: $settings.reminderEnabled)
-                    if settings.reminderEnabled {
-                        Picker("Ne kadar önce", selection: $settings.reminderMinutes) {
-                            ForEach([5, 10, 15, 30, 45, 60], id: \.self) { minutes in
-                                Text("\(minutes) dakika").tag(minutes)
+                    Group {
+                        Toggle("Vakitten önce hatırlat", isOn: $settings.reminderEnabled)
+                        if settings.reminderEnabled {
+                            Picker("Ne kadar önce", selection: $settings.reminderMinutes) {
+                                ForEach([5, 10, 15, 30, 45, 60], id: \.self) { minutes in
+                                    Text("\(minutes) dakika").tag(minutes)
+                                }
                             }
                         }
                     }
@@ -73,6 +75,7 @@ struct SettingsView: View {
                 }
 
                 locationSection
+                developerSection
                 aboutSection
             }
             .formStyle(.grouped)
@@ -121,6 +124,22 @@ struct SettingsView: View {
             Button("Konumu Değiştir…") {
                 dismiss()
                 onChangeLocation()
+            }
+        }
+    }
+
+    private var developerSection: some View {
+        Section("Geliştirici") {
+            LabeledContent("Ad", value: "Emrah Atalay")
+            if let url = URL(string: "https://github.com/emrahatalay") {
+                Link(destination: url) {
+                    LabeledContent("GitHub", value: "github.com/emrahatalay")
+                }
+            }
+            if let url = URL(string: "https://instagram.com/emrahatalay13") {
+                Link(destination: url) {
+                    LabeledContent("Instagram", value: "@emrahatalay13")
+                }
             }
         }
     }

@@ -10,6 +10,7 @@
 
 import Foundation
 import SwiftUI
+import UserNotifications
 
 /// One prayer marker at an absolute point in time.
 struct PrayerMarker: Identifiable, Hashable {
@@ -24,6 +25,7 @@ final class PrayerTimesViewModel {
     private let repository: PrayerTimesRepository
     private let locationStore: LocationStore
     private let notifications: NotificationScheduler
+    private let settings: SettingsStore
 
     /// Cached future days (today onward), ascending.
     private(set) var days: [PrayerDay] = []
@@ -39,11 +41,13 @@ final class PrayerTimesViewModel {
     init(
         repository: PrayerTimesRepository,
         locationStore: LocationStore,
-        notifications: NotificationScheduler
+        notifications: NotificationScheduler,
+        settings: SettingsStore
     ) {
         self.repository = repository
         self.locationStore = locationStore
         self.notifications = notifications
+        self.settings = settings
     }
 
     var isRefreshing: Bool { repository.isRefreshing }
@@ -66,7 +70,7 @@ final class PrayerTimesViewModel {
         await repository.refreshIfNeeded(districtID: districtID)
         reload()
         updateMenuBarBucket()
-        await notifications.reschedule(from: days)
+        await rescheduleNotifications()
     }
 
     /// Forces a network refresh regardless of cache size (manual refresh).
@@ -74,7 +78,18 @@ final class PrayerTimesViewModel {
         guard let districtID = locationStore.selected?.districtID else { return }
         await repository.refresh(districtID: districtID)
         reload()
-        await notifications.reschedule(from: days)
+        await rescheduleNotifications()
+    }
+
+    /// Re-applies the current notification preferences to the pending set.
+    /// Called after any settings change and after every cache refresh.
+    func rescheduleNotifications() async {
+        await notifications.reschedule(from: days, preferences: settings.notificationPreferences)
+    }
+
+    /// System notification permission, surfaced by the Settings screen.
+    func notificationAuthorizationStatus() async -> UNAuthorizationStatus {
+        await notifications.authorizationStatus()
     }
 
     private func reload() {

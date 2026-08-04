@@ -96,6 +96,7 @@ enum PreviewData {
 struct PreviewEnvironment {
     let container: ModelContainer
     let locationStore: LocationStore
+    let settingsStore: SettingsStore
     let repository: PrayerTimesRepository
     let viewModel: PrayerTimesViewModel
 
@@ -106,6 +107,7 @@ struct PreviewEnvironment {
         // A throwaway defaults suite keeps previews from polluting real settings.
         let defaults = UserDefaults(suiteName: "preview-\(UUID().uuidString)")!
         locationStore = LocationStore(defaults: defaults)
+        settingsStore = SettingsStore(defaults: defaults)
         if hasLocation {
             locationStore.save(PreviewData.location)
             PreviewData.seedDays(into: container.mainContext)
@@ -118,7 +120,8 @@ struct PreviewEnvironment {
         viewModel = PrayerTimesViewModel(
             repository: repository,
             locationStore: locationStore,
-            notifications: NotificationScheduler()
+            notifications: NotificationScheduler(),
+            settings: settingsStore
         )
     }
 }
@@ -130,6 +133,7 @@ extension View {
         let environment = PreviewEnvironment(hasLocation: hasLocation)
         return self
             .environment(environment.locationStore)
+            .environment(environment.settingsStore)
             .environment(environment.repository)
             .environment(environment.viewModel)
             .modelContainer(environment.container)

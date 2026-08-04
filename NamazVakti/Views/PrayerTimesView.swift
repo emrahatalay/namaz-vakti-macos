@@ -12,6 +12,7 @@ import SwiftUI
 struct PrayerTimesView: View {
     @Environment(PrayerTimesViewModel.self) private var viewModel
     @State private var isChangingLocation = false
+    @State private var isShowingSettings = false
 
     var body: some View {
         ScrollView {
@@ -55,6 +56,13 @@ struct PrayerTimesView: View {
                     Label("Konumu Değiştir", systemImage: "location")
                 }
             }
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    isShowingSettings = true
+                } label: {
+                    Label("Ayarlar", systemImage: "gearshape")
+                }
+            }
         }
         .overlay(alignment: .top) {
             if viewModel.isRefreshing {
@@ -68,6 +76,9 @@ struct PrayerTimesView: View {
         .sheet(isPresented: $isChangingLocation) {
             LocationPickerView(isChange: true) { isChangingLocation = false }
                 .padding()
+        }
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsView { isChangingLocation = true }
         }
         .task { await viewModel.load() }
     }
