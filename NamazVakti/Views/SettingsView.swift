@@ -74,6 +74,14 @@ struct SettingsView: View {
                     Text("Açık bildirimi olan her vakit için, vakit girmeden önce ayrıca bir hatırlatma gönderilir.")
                 }
 
+                Section {
+                    Toggle("Vakit daralınca simge yanıp sönsün", isOn: $settings.menuBarBlinkEnabled)
+                } header: {
+                    Text("Menü Çubuğu")
+                } footer: {
+                    Text("Sıradaki vakte 45 dakikadan az kaldığında menü çubuğu simgesi yanıp sönerek uyarır ve vakit yaklaştıkça hızlanır. Güneş ile Öğle arasında uyarı yapılmaz.")
+                }
+
                 locationSection
                 developerSection
                 aboutSection
@@ -92,6 +100,9 @@ struct SettingsView: View {
         }
         .onChange(of: settings.notificationPreferences) {
             Task { await viewModel.rescheduleNotifications() }
+        }
+        .onChange(of: settings.menuBarBlinkEnabled) {
+            viewModel.refreshMenuBarIcon()
         }
     }
 

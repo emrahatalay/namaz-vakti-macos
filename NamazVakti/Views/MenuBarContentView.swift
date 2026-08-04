@@ -20,7 +20,20 @@ struct MenuBarContentView: View {
             }
 
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                nextView(now: context.date)
+                VStack(alignment: .leading, spacing: 8) {
+                    nextView(now: context.date)
+
+                    if viewModel.isBlinking(now: context.date) {
+                        Button {
+                            viewModel.markPrayed(now: context.date)
+                        } label: {
+                            Label("Namazı Kıldım", systemImage: "checkmark.circle.fill")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .help("Uyarıyı kapatır; simge yanıp sönmeyi durdurur.")
+                    }
+                }
             }
 
             Divider()

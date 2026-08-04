@@ -32,6 +32,7 @@ final class SettingsStore {
         static let soundEnabled = "settings.soundEnabled"
         static let reminderEnabled = "settings.reminderEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
+        static let menuBarBlinkEnabled = "settings.menuBarBlinkEnabled"
     }
 
     /// Master switch for all prayer notifications.
@@ -60,6 +61,11 @@ final class SettingsStore {
         didSet { defaults.set(reminderMinutes, forKey: Key.reminderMinutes) }
     }
 
+    /// Whether the menu bar icon pulses when a prayer's time is running out.
+    var menuBarBlinkEnabled: Bool {
+        didSet { defaults.set(menuBarBlinkEnabled, forKey: Key.menuBarBlinkEnabled) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 
@@ -72,6 +78,7 @@ final class SettingsStore {
         soundEnabled = defaults.object(forKey: Key.soundEnabled) as? Bool ?? true
         reminderEnabled = defaults.object(forKey: Key.reminderEnabled) as? Bool ?? false
         reminderMinutes = defaults.object(forKey: Key.reminderMinutes) as? Int ?? 15
+        menuBarBlinkEnabled = defaults.object(forKey: Key.menuBarBlinkEnabled) as? Bool ?? true
     }
 
     func isNotificationEnabled(for prayer: Prayer) -> Bool {
