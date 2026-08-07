@@ -34,6 +34,7 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("Sistem açılışında başlat", isOn: $settings.launchAtLoginEnabled)
                     Toggle("Bildirimler", isOn: $settings.notificationsEnabled)
                     Toggle("Bildirim sesi", isOn: $settings.soundEnabled)
                         .disabled(!settings.notificationsEnabled)

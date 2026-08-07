@@ -8,6 +8,7 @@
 //
 
 import Foundation
+import ServiceManagement
 
 /// Immutable snapshot of everything the notification scheduler needs.
 struct NotificationPreferences: Equatable {
@@ -66,6 +67,25 @@ final class SettingsStore {
         didSet { defaults.set(menuBarBlinkEnabled, forKey: Key.menuBarBlinkEnabled) }
     }
 
+    /// Whether the app registers itself as a login item. The system is the
+    /// source of truth (the user can also change it in System Settings), so
+    /// this mirrors `SMAppService` instead of UserDefaults.
+    var launchAtLoginEnabled: Bool {
+        didSet {
+            guard launchAtLoginEnabled != oldValue else { return }
+            do {
+                if launchAtLoginEnabled {
+                    try SMAppService.mainApp.register()
+                } else {
+                    try SMAppService.mainApp.unregister()
+                }
+            } catch {
+                // Registration failed; revert so the UI shows the real state.
+                launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+            }
+        }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 
@@ -79,6 +99,7 @@ final class SettingsStore {
         reminderEnabled = defaults.object(forKey: Key.reminderEnabled) as? Bool ?? false
         reminderMinutes = defaults.object(forKey: Key.reminderMinutes) as? Int ?? 15
         menuBarBlinkEnabled = defaults.object(forKey: Key.menuBarBlinkEnabled) as? Bool ?? true
+        launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
     }
 
     func isNotificationEnabled(for prayer: Prayer) -> Bool {
