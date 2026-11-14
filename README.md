@@ -50,10 +50,6 @@ NamazVaktiApp (composition root)
 
 macOS 26.5 or later and Xcode 26. Open `NamazVakti.xcodeproj`, choose the **NamazVakti** scheme and press ⌘R. The first launch asks for notification permission and a location.
 
-## How it was built
-
-Built with an AI agent team and reviewed line by line by me, including the menu bar performance fixes above.
-
 ---
 
 <sub>Made by **Emrah Atalay** at <a href="https://eatalay.dev/en">eatalay.dev</a>: mobile apps, games and automation, built with AI and finished by a human. Need a native app? <a href="mailto:info@eatalay.dev">info@eatalay.dev</a></sub>
