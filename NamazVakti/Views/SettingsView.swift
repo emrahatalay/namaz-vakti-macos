@@ -148,9 +148,9 @@ struct SettingsView: View {
                     LabeledContent("GitHub", value: "github.com/emrahatalay")
                 }
             }
-            if let url = URL(string: "https://instagram.com/emrahatalay13") {
+            if let url = URL(string: "https://instagram.com/emrahatalay.ai") {
                 Link(destination: url) {
-                    LabeledContent("Instagram", value: "@emrahatalay13")
+                    LabeledContent("Instagram", value: "@emrahatalay.ai")
                 }
             }
         }
