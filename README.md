@@ -52,4 +52,4 @@ macOS 26.5 or later and Xcode 26. Open `NamazVakti.xcodeproj`, choose the **Nama
 
 ---
 
-<sub>Made by **Emrah Atalay** at <a href="https://eatalay.dev/en">eatalay.dev</a>: mobile apps, games and automation, built with AI and finished by a human. Need a native app? <a href="mailto:info@eatalay.dev">info@eatalay.dev</a></sub>
+<sub>Made by **Emrah Atalay** at <a href="https://eatalay.dev/en">eatalay.dev</a>: web and mobile apps, games and automation, built with AI and finished by a human. Need a native app? <a href="mailto:info@eatalay.dev">info@eatalay.dev</a></sub>
