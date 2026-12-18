@@ -25,7 +25,8 @@ struct RootView: View {
                 LocationPickerView()
             }
         }
-        .frame(minWidth: 420, minHeight: 640)
+        .frame(minWidth: 900, minHeight: 640)
+        .tint(Color.brandGreen)
         .onAppear {
             NSApp.setActivationPolicy(.regular)
             NSApp.activate(ignoringOtherApps: true)

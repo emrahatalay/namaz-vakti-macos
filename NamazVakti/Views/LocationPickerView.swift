@@ -28,7 +28,7 @@ struct LocationPickerView: View {
         VStack(spacing: 24) {
             header
 
-            VStack(spacing: 16) {
+            VStack(spacing: 0) {
                 pickerRow(
                     title: "Ülke",
                     systemImage: "globe",
@@ -41,6 +41,8 @@ struct LocationPickerView: View {
                         Text(country.name).tag(Optional(country.id))
                     }
                 }
+
+                Divider().padding(.leading, 52)
 
                 pickerRow(
                     title: "Şehir",
@@ -55,6 +57,8 @@ struct LocationPickerView: View {
                     }
                 }
 
+                Divider().padding(.leading, 52)
+
                 pickerRow(
                     title: "İlçe",
                     systemImage: "mappin.and.ellipse",
@@ -68,8 +72,13 @@ struct LocationPickerView: View {
                     }
                 }
             }
-            .padding(20)
-            .glassEffect(in: .rect(cornerRadius: 20))
+            .padding(.vertical, 4)
+            .background(Color.cardSurface)
+            .clipShape(.rect(cornerRadius: 14, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(.separator)
+            }
 
             if let error = viewModel.errorMessage {
                 Label(error, systemImage: "exclamationmark.triangle.fill")
@@ -87,6 +96,9 @@ struct LocationPickerView: View {
         }
         .padding(32)
         .frame(width: 440)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.creamBackground)
+        .tint(Color.brandGreen)
         .task { await viewModel.loadCountriesIfNeeded() }
         .onChange(of: countryID) { _, newValue in
             guard let id = newValue, let country = viewModel.countries.first(where: { $0.id == id }) else { return }
@@ -107,11 +119,10 @@ struct LocationPickerView: View {
 
     private var header: some View {
         VStack(spacing: 8) {
-            Image(systemName: "location.circle.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.tint)
+            AppLogoView(size: 68)
             Text(isChange ? "Konumu Değiştir" : "Namaz Vakti")
-                .font(.title.bold())
+                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.brandGreen)
             Text("Vakitlerin gösterileceği konumu seçin.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -132,8 +143,12 @@ struct LocationPickerView: View {
             Label(title, systemImage: systemImage)
                 .labelStyle(.iconOnly)
                 .font(.system(size: 16))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.brandGreen)
                 .frame(width: 24)
+
+            Text(title)
+                .foregroundStyle(.secondary)
+                .frame(width: 44, alignment: .leading)
 
             Picker(title, selection: selection) {
                 Text(placeholder).tag(String?.none)
@@ -142,10 +157,14 @@ struct LocationPickerView: View {
             .labelsHidden()
             .disabled(!isEnabled || isLoading)
 
+            Spacer(minLength: 0)
+
             if isLoading {
                 ProgressView().controlSize(.small)
             }
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
     }
 
     private var saveButton: some View {
@@ -160,7 +179,7 @@ struct LocationPickerView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 4)
         }
-        .buttonStyle(.glassProminent)
+        .buttonStyle(.borderedProminent)
         .controlSize(.large)
         .disabled(!viewModel.canSave || isSaving)
     }

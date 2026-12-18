@@ -22,6 +22,7 @@ struct NamazVaktiApp: App {
     @State private var repository: PrayerTimesRepository
     @State private var notifications: NotificationScheduler
     @State private var prayerViewModel: PrayerTimesViewModel
+    @State private var lockController: PrayerLockController
 
     init() {
         let container: ModelContainer
@@ -42,20 +43,23 @@ struct NamazVaktiApp: App {
         _settingsStore = State(initialValue: settings)
         _repository = State(initialValue: repo)
         _notifications = State(initialValue: notif)
-        _prayerViewModel = State(initialValue: PrayerTimesViewModel(
+        let viewModel = PrayerTimesViewModel(
             repository: repo,
             locationStore: store,
             notifications: notif,
             settings: settings
-        ))
+        )
+        _prayerViewModel = State(initialValue: viewModel)
+        _lockController = State(initialValue: PrayerLockController(viewModel: viewModel, settings: settings))
     }
 
     var body: some Scene {
         WindowGroup(id: Self.mainWindowID) {
             RootView()
-                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel)
+                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel, lockController)
                 .task {
                     await notifications.requestAuthorization()
+                    lockController.start()
                     await prayerViewModel.load()
                 }
         }
@@ -67,12 +71,19 @@ struct NamazVaktiApp: App {
 
         MenuBarExtra {
             MenuBarContentView()
-                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel)
+                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel, lockController)
         } label: {
             MenuBarLabelView()
                 .environment(prayerViewModel)
         }
         .menuBarExtraStyle(.window)
+
+        // Standard macOS Settings window (⌘,).
+        Settings {
+            SettingsView()
+                .sharedEnvironment(locationStore, settingsStore, repository, prayerViewModel, lockController)
+                .modelContainer(modelContainer)
+        }
     }
 }
 
@@ -82,12 +93,14 @@ private extension View {
         _ store: LocationStore,
         _ settings: SettingsStore,
         _ repository: PrayerTimesRepository,
-        _ prayerViewModel: PrayerTimesViewModel
+        _ prayerViewModel: PrayerTimesViewModel,
+        _ lockController: PrayerLockController
     ) -> some View {
         self
             .environment(store)
             .environment(settings)
             .environment(repository)
             .environment(prayerViewModel)
+            .environment(lockController)
     }
 }

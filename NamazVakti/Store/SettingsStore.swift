@@ -22,6 +22,23 @@ struct NotificationPreferences: Equatable {
     var reminderMinutes: Int?
 }
 
+/// When, relative to a prayer's entry time, the prayer lock engages.
+enum LockTiming: String, CaseIterable, Identifiable {
+    case before
+    case atTime
+    case after
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .before: return "Vakitten önce"
+        case .atTime: return "Vakit girdiğinde"
+        case .after: return "Vakitten sonra"
+        }
+    }
+}
+
 @Observable
 @MainActor
 final class SettingsStore {
@@ -34,6 +51,12 @@ final class SettingsStore {
         static let reminderEnabled = "settings.reminderEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
         static let menuBarBlinkEnabled = "settings.menuBarBlinkEnabled"
+        static let madhhab = "settings.madhhab"
+        static let lockEnabled = "settings.lock.enabled"
+        static let lockPrayers = "settings.lock.prayers"
+        static let lockTiming = "settings.lock.timing"
+        static let lockOffsetMinutes = "settings.lock.offsetMinutes"
+        static let lockDurationMinutes = "settings.lock.durationMinutes"
     }
 
     /// Master switch for all prayer notifications.
@@ -65,6 +88,47 @@ final class SettingsStore {
     /// Whether the menu bar icon pulses when a prayer's time is running out.
     var menuBarBlinkEnabled: Bool {
         didSet { defaults.set(menuBarBlinkEnabled, forKey: Key.menuBarBlinkEnabled) }
+    }
+
+    /// School of law that decides which rak'at counts the lock screen shows.
+    var madhhab: Madhhab {
+        didSet { defaults.set(madhhab.rawValue, forKey: Key.madhhab) }
+    }
+
+    // MARK: Prayer lock
+
+    /// Whether the computer locks itself around prayer times.
+    var lockEnabled: Bool {
+        didSet { defaults.set(lockEnabled, forKey: Key.lockEnabled) }
+    }
+
+    /// Prayers that trigger the lock. Sunrise is not a prayer, so it starts off.
+    var lockPrayers: Set<Prayer> {
+        didSet { defaults.set(lockPrayers.map(\.rawValue).sorted(), forKey: Key.lockPrayers) }
+    }
+
+    /// Whether the lock engages before, at, or after the prayer time.
+    var lockTiming: LockTiming {
+        didSet { defaults.set(lockTiming.rawValue, forKey: Key.lockTiming) }
+    }
+
+    /// Minutes before/after the prayer time (ignored for `.atTime`).
+    var lockOffsetMinutes: Int {
+        didSet { defaults.set(lockOffsetMinutes, forKey: Key.lockOffsetMinutes) }
+    }
+
+    /// How long the screen stays locked.
+    var lockDurationMinutes: Int {
+        didSet { defaults.set(lockDurationMinutes, forKey: Key.lockDurationMinutes) }
+    }
+
+    /// Signed seconds from the prayer time to the moment the lock engages.
+    var lockOffsetSeconds: TimeInterval {
+        switch lockTiming {
+        case .before: return -TimeInterval(lockOffsetMinutes * 60)
+        case .atTime: return 0
+        case .after: return TimeInterval(lockOffsetMinutes * 60)
+        }
     }
 
     /// Whether the app registers itself as a login item. The system is the
@@ -100,6 +164,17 @@ final class SettingsStore {
         reminderMinutes = defaults.object(forKey: Key.reminderMinutes) as? Int ?? 15
         menuBarBlinkEnabled = defaults.object(forKey: Key.menuBarBlinkEnabled) as? Bool ?? true
         launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+
+        madhhab = defaults.string(forKey: Key.madhhab).flatMap(Madhhab.init(rawValue:)) ?? .hanafi
+        lockEnabled = defaults.object(forKey: Key.lockEnabled) as? Bool ?? false
+        if let raw = defaults.stringArray(forKey: Key.lockPrayers) {
+            lockPrayers = Set(raw.compactMap(Prayer.init(rawValue:)))
+        } else {
+            lockPrayers = Set(Prayer.allCases.filter(\.notifiesByDefault))
+        }
+        lockTiming = defaults.string(forKey: Key.lockTiming).flatMap(LockTiming.init(rawValue:)) ?? .atTime
+        lockOffsetMinutes = defaults.object(forKey: Key.lockOffsetMinutes) as? Int ?? 5
+        lockDurationMinutes = defaults.object(forKey: Key.lockDurationMinutes) as? Int ?? 15
     }
 
     func isNotificationEnabled(for prayer: Prayer) -> Bool {

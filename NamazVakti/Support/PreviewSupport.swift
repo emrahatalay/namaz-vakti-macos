@@ -99,6 +99,7 @@ struct PreviewEnvironment {
     let settingsStore: SettingsStore
     let repository: PrayerTimesRepository
     let viewModel: PrayerTimesViewModel
+    let lockController: PrayerLockController
 
     init(hasLocation: Bool = true) {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
@@ -123,6 +124,7 @@ struct PreviewEnvironment {
             notifications: NotificationScheduler(),
             settings: settingsStore
         )
+        lockController = PrayerLockController(viewModel: viewModel, settings: settingsStore)
     }
 }
 
@@ -136,6 +138,7 @@ extension View {
             .environment(environment.settingsStore)
             .environment(environment.repository)
             .environment(environment.viewModel)
+            .environment(environment.lockController)
             .modelContainer(environment.container)
     }
 }
