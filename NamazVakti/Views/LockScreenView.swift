@@ -331,7 +331,7 @@ struct LockWarningView: View {
 #if DEBUG
 #Preview("Kilit Ekranı") {
     LockScreenView(
-        title: "Yatsı namazı",
+        title: String(localized: "\(Prayer.yatsi.displayName) namazı"),
         prayer: .yatsi,
         start: .now.addingTimeInterval(-60),
         until: .now.addingTimeInterval(14 * 60)

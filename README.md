@@ -6,6 +6,22 @@
 
 > Native macOS, SwiftUI and SwiftData, no third-party dependencies, no tracking, no accounts. Available in **Turkish, English and German**.
 
+## Screenshots
+
+<p align="center">
+  <img src=".github/readme/screenshots/main-en-light.png" width="49%" alt="Namaz Vakti main window in English, light appearance: next prayer card, today's prayer times and upcoming days">
+  <img src=".github/readme/screenshots/main-de-light.png" width="49%" alt="Namaz Vakti Hauptfenster auf Deutsch: nächste Gebetszeit, heutige Gebetszeiten und kommende Tage">
+</p>
+<p align="center">
+  <img src=".github/readme/screenshots/main-tr-dark.png" width="49%" alt="Namaz Vakti ana pencere, Türkçe, koyu görünüm: sıradaki vakit, bugünün vakitleri ve yaklaşan günler">
+  <img src=".github/readme/screenshots/prayer-lock-en.png" width="49%" alt="Prayer lock screen with countdown ring, rak'at counts and a verse">
+</p>
+<p align="center">
+  <img src=".github/readme/screenshots/menu-bar-popover-en.png" width="30%" alt="Menu bar popover showing the next prayer and all six prayer times">
+</p>
+
+<sub>Rendered from the app's own SwiftUI views with sample data (Istanbul, Kadıköy). Top row: English and German, light. Bottom row: Turkish, dark, and the optional prayer lock.</sub>
+
 ## Features
 
 - **Menu bar icon with urgency colour.** Green when there is plenty of time, red when the next prayer is close.

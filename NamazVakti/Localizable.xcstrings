@@ -1893,13 +1893,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Gebetszeiten"
+            "value" : "Zeiten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Prayer Times"
+            "value" : "Times"
           }
         }
       }
