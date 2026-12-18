@@ -66,7 +66,7 @@ final class PrayerLockController {
         guard !isPreview, task == nil else { return }
         activity = ProcessInfo.processInfo.beginActivity(
             options: [.userInitiatedAllowingIdleSystemSleep],
-            reason: "Namaz vakti uyarısı ve kilidi zamanında göstermek için"
+            reason: String(localized: "Namaz vakti uyarısı ve kilidi zamanında göstermek için", comment: "Reason for keeping the app awake in the background (process activity description)")
         )
         task = Task { [weak self] in
             while !Task.isCancelled {
@@ -102,10 +102,10 @@ final class PrayerLockController {
     private func computeState(now: Date) -> (State, nextWake: TimeInterval) {
         if let testUntil, let testLockAt {
             if now < testLockAt {
-                return (.warning(title: "Deneme", lockAt: testLockAt), 1)
+                return (.warning(title: String(localized: "Deneme", comment: "Title shown while the user tries the lock screen from Settings"), lockAt: testLockAt), 1)
             }
             if now < testUntil {
-                return (.locked(title: "Deneme", prayer: .ikindi, start: testLockAt, until: testUntil), 1)
+                return (.locked(title: String(localized: "Deneme", comment: "Title shown while the user tries the lock screen from Settings"), prayer: .ikindi, start: testLockAt, until: testUntil), 1)
             }
             self.testUntil = nil
             self.testLockAt = nil
@@ -119,7 +119,7 @@ final class PrayerLockController {
         for marker in viewModel.markers where settings.lockPrayers.contains(marker.prayer) {
             let start = marker.date.addingTimeInterval(offset)
             let end = start.addingTimeInterval(duration)
-            let title = "\(marker.prayer.displayName) namazı"
+            let title = String(localized: "\(marker.prayer.displayName) namazı", comment: "Name of a prayer, e.g. 'Asr prayer'. The variable is the prayer time name.")
 
             if now >= start && now < end {
                 return (.locked(title: title, prayer: marker.prayer, start: start, until: end), 1)
@@ -158,8 +158,8 @@ final class PrayerLockController {
 
     private func postWarningNotification(title: String) {
         let content = UNMutableNotificationContent()
-        content.title = "Bilgisayar 1 dakika sonra kilitlenecek"
-        content.body = "\(title) için ekran kilitlenecek. Çalışmanı kaydet."
+        content.title = String(localized: "Bilgisayar 1 dakika sonra kilitlenecek", comment: "Notification title: the computer will lock in one minute")
+        content.body = String(localized: "\(title) için ekran kilitlenecek. Çalışmanı kaydet.", comment: "Notification body. The variable is the prayer name, e.g. 'Asr prayer'. Asks the user to save their work.")
         content.sound = .default
         content.interruptionLevel = .timeSensitive
         let request = UNNotificationRequest(identifier: "prayer-lock-warning", content: content, trigger: nil)

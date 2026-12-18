@@ -53,7 +53,6 @@ struct LockScreenView: View {
         }
         .ignoresSafeArea()
         .environment(\.colorScheme, .dark)
-        .environment(\.locale, Locale(identifier: "tr_TR"))
     }
 
     // MARK: Pieces
@@ -197,7 +196,7 @@ struct LockScreenView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(plan.steps.map { "\($0.count) rekât \($0.name)" }.joined(separator: ", "))
+        .accessibilityLabel(plan.steps.map { String(localized: "\($0.count) rekât \($0.name)", comment: "VoiceOver: rakat count followed by its kind, e.g. '4 rakat obligatory'") }.joined(separator: ", "))
     }
 
     /// Thin rule with a small diamond in the middle.
@@ -250,8 +249,8 @@ private struct EightPointStar: Shape {
 
 /// A verse or hadith shown on the lock screen.
 private struct Quote: Equatable {
-    let text: String
-    let source: String
+    let text: LocalizedStringResource
+    let source: LocalizedStringResource
 
     static let all: [Quote] = [
         Quote(text: "Namaz kıl. Şüphesiz namaz, hayasızlıktan ve kötülükten alıkoyar.", source: "Ankebût Suresi, 45"),
@@ -273,11 +272,11 @@ private struct QuoteCarousel: View {
             let index = max(0, Int(context.date.timeIntervalSince(since) / interval)) % Quote.all.count
             let quote = Quote.all[index]
             VStack(spacing: 6) {
-                Text("“\(quote.text)”")
+                Text("“\(String(localized: quote.text))”")
                     .font(.system(size: 19, design: .serif))
                     .italic()
                     .foregroundStyle(.primary.opacity(0.9))
-                Text(quote.source)
+                Text(String(localized: quote.source))
                     .font(.callout)
                     .foregroundStyle(Color.brandGold)
             }

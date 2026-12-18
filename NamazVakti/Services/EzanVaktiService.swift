@@ -17,13 +17,13 @@ enum EzanVaktiError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Geçersiz adres."
+            return String(localized: "Geçersiz adres.", comment: "Error: invalid URL")
         case .badResponse(let status):
-            return "Sunucu hatası (\(status))."
+            return String(localized: "Sunucu hatası (\(status)).", comment: "Error: server returned an error. The number is the HTTP status code.")
         case .decoding:
-            return "Veri çözümlenemedi."
+            return String(localized: "Veri çözümlenemedi.", comment: "Error: server data could not be decoded")
         case .transport:
-            return "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin."
+            return String(localized: "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.", comment: "Error: network connection failed")
         }
     }
 }

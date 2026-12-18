@@ -1,0 +1,2106 @@
+{
+  "sourceLanguage" : "tr",
+  "strings" : {
+    "·" : {
+
+    },
+    "“%@”" : {
+
+    },
+    "@emrahatalay.ai" : {
+
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ için ekran kilitlenecek. Çalışmanı kaydet." : {
+      "comment" : "Notification body. The variable is the prayer name, e.g. 'Asr prayer'. Asks the user to save their work.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Bildschirm wird für %@ gesperrt. Sichere deine Arbeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The screen will lock for %@. Save your work."
+          }
+        }
+      }
+    },
+    "%@ için. Çalışmanı kaydet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Für %@. Sichere deine Arbeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "For %@. Save your work."
+          }
+        }
+      }
+    },
+    "%@ kaldı" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Noch %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ left"
+          }
+        }
+      }
+    },
+    "%@ namazı" : {
+      "comment" : "Name of a prayer, e.g. 'Asr prayer'. The variable is the prayer time name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@-Gebet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ prayer"
+          }
+        }
+      }
+    },
+    "%@ vakti girdi (%@)." : {
+      "comment" : "Notification body when a prayer time starts. First is the prayer name, second is the clock time.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die %1$@-Gebetszeit hat begonnen (%2$@)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "It’s time for %1$@ (%2$@)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ vakti girdi (%2$@)."
+          }
+        }
+      }
+    },
+    "%@ vaktine %lld dakika kaldı (%@)." : {
+      "comment" : "Early reminder notification body. Variables: prayer name, minutes remaining, clock time.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Noch %2$lld Min. bis zur %1$@-Gebetszeit (%3$@)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%2$lld min until %1$@ (%3$@)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ vaktine %2$lld dakika kaldı (%3$@)."
+          }
+        }
+      }
+    },
+    "%@ yaklaşıyor" : {
+      "comment" : "Early reminder notification title. The variable is the prayer name.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ rückt näher"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ is approaching"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld dakika" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld Min."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld dk" : {
+      "comment" : "Remaining time in minutes, abbreviated",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld Min."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld min"
+          }
+        }
+      }
+    },
+    "%lld rekât %@" : {
+      "comment" : "VoiceOver: rakat count followed by its kind, e.g. '4 rakat obligatory'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld Rakaat %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld-rakat %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld rekât %2$@"
+          }
+        }
+      }
+    },
+    "%lld sa %lld dk" : {
+      "comment" : "Remaining time with hours and minutes, abbreviated. First number is hours, second is minutes.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld Std. %2$lld Min."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld hr %2$lld min"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld sa %2$lld dk"
+          }
+        }
+      }
+    },
+    "Abdestini al, secdeye var." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vollziehe das Wudu und wirf dich nieder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Perform your ablution and go into prostration."
+          }
+        }
+      }
+    },
+    "Açık bildirimi olan her vakit için, vakit girmeden önce ayrıca bir hatırlatma gönderilir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Für jede Gebetszeit mit aktivierter Benachrichtigung wird vor Beginn der Gebetszeit zusätzlich eine Erinnerung gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "For every prayer time with notifications turned on, an additional reminder is sent before the time begins."
+          }
+        }
+      }
+    },
+    "Ad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Akşam" : {
+      "comment" : "Prayer time name: sunset prayer (Maghrib)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maghrib"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maghrib"
+          }
+        }
+      }
+    },
+    "Allah'a en sevimli gelen amel, vaktinde kılınan namazdır." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Allah liebste Tat ist das Gebet, das zu seiner Zeit verrichtet wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "The deed most beloved to Allah is prayer performed at its proper time."
+          }
+        }
+      }
+    },
+    "Ankebût Suresi, 45" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al-ʿAnkabut 29:45"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al-Ankabut 29:45"
+          }
+        }
+      }
+    },
+    "Ayarlar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin." : {
+      "comment" : "Error: network connection failed",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verbindung konnte nicht hergestellt werden. Überprüfe deine Internetverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t connect. Check your internet connection."
+          }
+        }
+      }
+    },
+    "Bakara Suresi, 45" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al-Baqara 2:45"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Al-Baqarah 2:45"
+          }
+        }
+      }
+    },
+    "Beni anmak için namaz kıl." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verrichte das Gebet zu meinem Gedenken."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Establish prayer for My remembrance."
+          }
+        }
+      }
+    },
+    "Bildirim izni kapalı. Bildirim almak için Sistem Ayarları'ndan izin verin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mitteilungen sind nicht erlaubt. Erlaube sie in den Systemeinstellungen, um Benachrichtigungen zu erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notification permission is turned off. To receive notifications, allow them in System Settings."
+          }
+        }
+      }
+    },
+    "Bildirim sesi" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Benachrichtigungston"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notification Sound"
+          }
+        }
+      }
+    },
+    "Bildirimler" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Benachrichtigungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Notifications"
+          }
+        }
+      }
+    },
+    "Bildirimler kapalıyken hiçbir vakit için bildirim gönderilmez." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei deaktivierten Benachrichtigungen wird für keine Gebetszeit eine Benachrichtigung gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "While notifications are turned off, no notifications are sent for any prayer time."
+          }
+        }
+      }
+    },
+    "Bilgisayar 1 dakika sonra kilitlenecek" : {
+      "comment" : "Notification title: the computer will lock in one minute",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Computer wird in 1 Minute gesperrt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your computer will lock in 1 minute"
+          }
+        }
+      }
+    },
+    "Bilgisayar kilitlenecek" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Computer wird gesperrt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your computer will lock"
+          }
+        }
+      }
+    },
+    "Bilgisayar namaz için kilitlendi" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der Computer wurde für das Gebet gesperrt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Your computer is locked for prayer"
+          }
+        }
+      }
+    },
+    "Biliniz ki kalpler ancak Allah'ı anmakla huzur bulur." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wahrlich, im Gedenken Allahs finden die Herzen Ruhe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unquestionably, by the remembrance of Allah hearts are assured."
+          }
+        }
+      }
+    },
+    "birazdan" : {
+      "comment" : "Remaining time phrase when less than a minute is left, e.g. 'soon'. Used before 'kaldı' style wording, so it must read naturally in 'in a moment' / '%@ left' contexts.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "< 1 Min."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "<1 min"
+          }
+        }
+      }
+    },
+    "Bugünün Vakitleri" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Heutige Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Today’s Prayer Times"
+          }
+        }
+      }
+    },
+    "Çıkış" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Deneme" : {
+      "comment" : "Title shown while the user tries the lock screen from Settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Testen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
+    "Diyanet'in öğrettiği şekilde, sünnetlerin tamamı gösterilir." : {
+      "comment" : "Note under the Hanafi school choice. Diyanet is the Turkish Presidency of Religious Affairs; sunnah are the recommended prayers.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alle Sunna-Gebete werden so angezeigt, wie sie von der Diyanet gelehrt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "All Sunnah prayers are shown, as taught by Diyanet."
+          }
+        }
+      }
+    },
+    "Ekranı kısa süreliğine kilitleyerek nasıl göründüğünü gösterir. Tüm akış önce uyarıyı, ardından kilidi gösterir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sperrt den Bildschirm kurz, um die Darstellung zu zeigen. Der gesamte Ablauf zeigt zuerst die Warnung und danach die Sperre."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Locks the screen briefly to show how it looks. The full flow shows the warning first, then the lock."
+          }
+        }
+      }
+    },
+    "Erken Hatırlatma" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Frühe Erinnerung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Early Reminder"
+          }
+        }
+      }
+    },
+    "Farz" : {
+      "comment" : "Label under a rakat count: obligatory (fard) prayer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fard"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fard"
+          }
+        }
+      }
+    },
+    "Geçersiz adres." : {
+      "comment" : "Error: invalid URL",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ungültige Adresse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Invalid address."
+          }
+        }
+      }
+    },
+    "Geliştirici" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Entwickler"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Developer"
+          }
+        }
+      }
+    },
+    "Genel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Allgemein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "GitHub" : {
+
+    },
+    "github.com/emrahatalay" : {
+
+    },
+    "Güneş" : {
+      "comment" : "Prayer time name: sunrise",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sonnenaufgang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sunrise"
+          }
+        }
+      }
+    },
+    "Güneş bir namaz vakti değildir; bildirimi varsayılan olarak kapalıdır." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sonnenaufgang ist keine Gebetszeit; die Benachrichtigung ist standardmäßig deaktiviert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sunrise isn’t a prayer time; its notification is turned off by default."
+          }
+        }
+      }
+    },
+    "Güneş bir namaz vakti değildir; varsayılan olarak kapalıdır." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sonnenaufgang ist keine Gebetszeit; standardmäßig deaktiviert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sunrise isn’t a prayer time; it’s turned off by default."
+          }
+        }
+      }
+    },
+    "Hadis-i şerif · Buhârî, Müslim" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hadith · Bukhari, Muslim"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hadith · Bukhari, Muslim"
+          }
+        }
+      }
+    },
+    "Hakkında" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Über"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "Hanbelî" : {
+      "comment" : "Hanbali school of Islamic law",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hanbali"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hanbali"
+          }
+        }
+      }
+    },
+    "Hanefi" : {
+      "comment" : "Hanafi school of Islamic law",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hanafi"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hanafi"
+          }
+        }
+      }
+    },
+    "Henüz bir konum seçilmedi." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Es wurde noch kein Standort ausgewählt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No location has been selected yet."
+          }
+        }
+      }
+    },
+    "İkindi" : {
+      "comment" : "Prayer time name: afternoon prayer (Asr)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Asr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Asr"
+          }
+        }
+      }
+    },
+    "İlçe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bezirk"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "District"
+          }
+        }
+      }
+    },
+    "İlçe seçin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bezirk auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select District"
+          }
+        }
+      }
+    },
+    "İmsak" : {
+      "comment" : "Prayer time name: dawn / start of fasting (Fajr)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fadschr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fajr"
+          }
+        }
+      }
+    },
+    "Instagram" : {
+
+    },
+    "Kaç dakika" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie viele Minuten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How many minutes"
+          }
+        }
+      }
+    },
+    "kalan süre" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "verbleibend"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "remaining"
+          }
+        }
+      }
+    },
+    "Kaydediliyor…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sichern …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saving…"
+          }
+        }
+      }
+    },
+    "Kaydet ve Vakitleri Getir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sichern und Gebetszeiten laden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save and Fetch Prayer Times"
+          }
+        }
+      }
+    },
+    "Kayıtlı Konum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gespeicherter Standort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Saved Location"
+          }
+        }
+      }
+    },
+    "Kilit %@ saatinde açılacak" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Entsperrung um %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Unlocks at %@"
+          }
+        }
+      }
+    },
+    "Kilit ekranında gösterilen rekât sayılarını belirler. %@ Ayrıntılar için bir din görevlisine danışın." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Legt die auf dem Sperrbildschirm angezeigte Rakaat-Anzahl fest. %@ Für Details wende dich an eine religiöse Fachperson."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Determines the rakat counts shown on the lock screen. %@ For details, consult a religious scholar."
+          }
+        }
+      }
+    },
+    "Kilit Ekranını Dene (%lld sn)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sperrbildschirm testen (%lld Sek.)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try Lock Screen (%lld sec)"
+          }
+        }
+      }
+    },
+    "Kilit süresi" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sperrdauer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lock duration"
+          }
+        }
+      }
+    },
+    "Kilit süresince ekran tamamen kaplanır ve süre dolana kadar bilgisayar kullanılamaz. Kilitten 1 dakika önce bildirim ve ekranda bir uyarı gösterilir." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Während der Sperre wird der Bildschirm vollständig bedeckt, und der Computer kann bis zum Ablauf der Zeit nicht verwendet werden. 1 Minute vor der Sperre werden eine Benachrichtigung und ein Hinweis auf dem Bildschirm angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "While locked, the screen is fully covered and the computer can’t be used until the time is up. A notification and an on-screen alert appear 1 minute before the lock."
+          }
+        }
+      }
+    },
+    "Kilitlenecek Vakitler" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zu sperrende Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Times to Lock"
+          }
+        }
+      }
+    },
+    "Konum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "Konumu değiştir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change location"
+          }
+        }
+      }
+    },
+    "Konumu Değiştir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change Location"
+          }
+        }
+      }
+    },
+    "Konumu Değiştir…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort ändern …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Change Location…"
+          }
+        }
+      }
+    },
+    "Mâlikî" : {
+      "comment" : "Maliki school of Islamic law",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maliki"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Maliki"
+          }
+        }
+      }
+    },
+    "Menü Çubuğu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Menüleiste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Menu Bar"
+          }
+        }
+      }
+    },
+    "Mezhep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rechtsschule"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "School of Law"
+          }
+        }
+      }
+    },
+    "Müekked (kuvvetli) sünnetler gösterilir. İkindi ve yatsının öncesindeki sünnetler müekked değildir; vitir en az 1 rekâttır, burada 3 gösterilir." : {
+      "comment" : "Note under the Shafi'i and Hanbali school choice. Muakkad means emphasised sunnah prayers; witr is the odd-numbered night prayer; rakat is one unit of prayer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die verstärkten (muʾakkad) Sunna-Gebete werden angezeigt. Die Sunna vor Asr und Ischa ist nicht verstärkt; Witr umfasst mindestens 1 Rakaat, hier werden 3 angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muakkad (emphasized) Sunnah prayers are shown. The Sunnah prayers before Asr and Isha aren’t muakkad. Witr is at least 1 rakat; 3 are shown here."
+          }
+        }
+      }
+    },
+    "Namaz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer"
+          }
+        }
+      }
+    },
+    "Namaz Kilidi" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebetssperre"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Lock"
+          }
+        }
+      }
+    },
+    "Namaz kıl. Şüphesiz namaz, hayasızlıktan ve kötülükten alıkoyar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verrichte das Gebet. Gewiss, das Gebet hält von Schändlichem und Verwerflichem ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Establish prayer. Indeed, prayer prohibits immorality and wrongdoing."
+          }
+        }
+      }
+    },
+    "Namaz Vakti" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Times"
+          }
+        }
+      }
+    },
+    "Namaz vakti uyarısı ve kilidi zamanında göstermek için" : {
+      "comment" : "Reason for keeping the app awake in the background (process activity description)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Um Gebetszeit-Hinweis und Sperre rechtzeitig anzuzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "To show prayer time alerts and the lock on time"
+          }
+        }
+      }
+    },
+    "Namaz vaktinde bilgisayarı kilitle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Computer zur Gebetszeit sperren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lock the computer at prayer time"
+          }
+        }
+      }
+    },
+    "Namaz, müminler üzerine vakitleri belirlenmiş bir farzdır." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gewiss, das Gebet ist den Gläubigen zu bestimmten Zeiten vorgeschrieben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indeed, prayer has been decreed upon the believers at specified times."
+          }
+        }
+      }
+    },
+    "Namazı Kıldım" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ich habe gebetet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I’ve Prayed"
+          }
+        }
+      }
+    },
+    "Ne kadar önce" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wie lange vorher"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "How long before"
+          }
+        }
+      }
+    },
+    "Ne zaman" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wann"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "When"
+          }
+        }
+      }
+    },
+    "Nisâ Suresi, 103" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "An-Nisa 4:103"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "An-Nisa 4:103"
+          }
+        }
+      }
+    },
+    "Öğle" : {
+      "comment" : "Prayer time name: noon prayer (Dhuhr)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dhuhr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dhuhr"
+          }
+        }
+      }
+    },
+    "Pencere" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fenster"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Window"
+          }
+        }
+      }
+    },
+    "Ra'd Suresi, 28" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ar-Raʿd 13:28"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ar-Ra’d 13:28"
+          }
+        }
+      }
+    },
+    "Rekât sayısı · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rakaat-Anzahl · %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rakat count · %@"
+          }
+        }
+      }
+    },
+    "Sabahın sünneti ve vitir dışında belirli müekked sünnet yoktur; diğer nafileler müstehaptır. Vitir burada 3 rekât (şef' 2 + vitir 1) gösterilir." : {
+      "comment" : "Note under the Maliki school choice. Witr is the odd-numbered night prayer; rakat is one unit of prayer.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Außer der Sunna des Fadschr und Witr gibt es keine bestimmte verstärkte Sunna; die übrigen freiwilligen Gebete sind empfohlen (mustahabb). Witr wird hier mit 3 Rakaat (Schafʿ 2 + Witr 1) angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apart from the Sunnah of Fajr and Witr, there are no specific muakkad Sunnah prayers; other voluntary prayers are mustahabb. Witr is shown here as 3 rakats (2 shafa’ + 1 witr)."
+          }
+        }
+      }
+    },
+    "Sabır ve namazla Allah'tan yardım dileyin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Und sucht Hilfe in der Geduld und im Gebet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Seek help from Allah through patience and prayer."
+          }
+        }
+      }
+    },
+    "Şâfiî" : {
+      "comment" : "Shafi'i school of Islamic law",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schafiʿi"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Shafi’i"
+          }
+        }
+      }
+    },
+    "Şehir" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stadt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "City"
+          }
+        }
+      }
+    },
+    "Şehir seçin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stadt auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select City"
+          }
+        }
+      }
+    },
+    "Şimdi" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Jetzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Now"
+          }
+        }
+      }
+    },
+    "SIRADAKİ VAKİT" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "NÄCHSTE GEBETSZEIT"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "NEXT PRAYER TIME"
+          }
+        }
+      }
+    },
+    "Sistem açılışında başlat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beim Systemstart starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Launch at login"
+          }
+        }
+      }
+    },
+    "Sistem Ayarları'nı Aç" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open System Settings"
+          }
+        }
+      }
+    },
+    "Sıradaki" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Als Nächstes"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "Sıradaki vakit bulunamadı" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nächste Gebetszeit nicht gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Next prayer time not found"
+          }
+        }
+      }
+    },
+    "Sıradaki vakte 45 dakikadan az kaldığında menü çubuğu simgesi yanıp sönerek uyarır ve vakit yaklaştıkça hızlanır. Güneş ile Öğle arasında uyarı yapılmaz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bleiben bis zur nächsten Gebetszeit weniger als 45 Minuten, warnt das Menüleistensymbol durch Blinken, und zwar umso schneller, je näher die Gebetszeit rückt. Zwischen Sonnenaufgang und Dhuhr erfolgt keine Warnung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "When less than 45 minutes remain until the next prayer time, the menu bar icon flashes to alert you and flashes faster as the time approaches. No alert is shown between Sunrise and Dhuhr."
+          }
+        }
+      }
+    },
+    "Sünnet" : {
+      "comment" : "Label under a rakat count: recommended (sunnah) prayer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sunna"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sunnah"
+          }
+        }
+      }
+    },
+    "Sunucu hatası (%lld)." : {
+      "comment" : "Error: server returned an error. The number is the HTTP status code.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Serverfehler (%lld)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Server error (%lld)."
+          }
+        }
+      }
+    },
+    "Sürüm %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Version %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Tâhâ Suresi, 14" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ta-Ha 20:14"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ta-Ha 20:14"
+          }
+        }
+      }
+    },
+    "Ülke" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Land"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Country"
+          }
+        }
+      }
+    },
+    "Ülke seçin" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Land auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Select Country"
+          }
+        }
+      }
+    },
+    "Uyarı ve Kilidi Dene (tüm akış)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Warnung und Sperre testen (gesamter Ablauf)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Test Alert and Lock (Full Flow)"
+          }
+        }
+      }
+    },
+    "Uyarıyı kapatır; simge yanıp sönmeyi durdurur." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Beendet die Warnung; das Symbol hört auf zu blinken."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dismisses the alert; the icon stops flashing."
+          }
+        }
+      }
+    },
+    "Vakit Bildirimleri" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebetszeit-Benachrichtigungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Time Notifications"
+          }
+        }
+      }
+    },
+    "Vakit bilgisi yok" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keine Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No prayer times"
+          }
+        }
+      }
+    },
+    "Vakit bilgisi yok. Ana pencereden yenileyin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Keine Gebetszeiten. Aktualisiere sie im Hauptfenster."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No prayer times. Refresh from the main window."
+          }
+        }
+      }
+    },
+    "Vakit daralınca simge yanıp sönsün" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Symbol blinkt, wenn die Gebetszeit näher rückt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Flash icon as prayer time nears"
+          }
+        }
+      }
+    },
+    "Vakit girdiğinde" : {
+      "comment" : "Lock timing option: when the prayer time starts",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bei Beginn der Gebetszeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "When prayer time starts"
+          }
+        }
+      }
+    },
+    "Vakit Kaynağı" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Quelle der Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Time Source"
+          }
+        }
+      }
+    },
+    "Vakitler" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prayer Times"
+          }
+        }
+      }
+    },
+    "Vakitleri yenile" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gebetszeiten aktualisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Refresh Prayer Times"
+          }
+        }
+      }
+    },
+    "Vakitlerin gösterileceği konumu seçin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wähle den Standort aus, für den die Gebetszeiten angezeigt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Choose the location to show prayer times for."
+          }
+        }
+      }
+    },
+    "Vakitten önce" : {
+      "comment" : "Lock timing option: before the prayer time",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vor der Gebetszeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Before prayer time"
+          }
+        }
+      }
+    },
+    "Vakitten önce hatırlat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vor der Gebetszeit erinnern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Remind before prayer time"
+          }
+        }
+      }
+    },
+    "Vakitten sonra" : {
+      "comment" : "Lock timing option: after the prayer time",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nach der Gebetszeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "After prayer time"
+          }
+        }
+      }
+    },
+    "Vazgeç" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Veri çözümlenemedi." : {
+      "comment" : "Error: server data could not be decoded",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Daten konnten nicht verarbeitet werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Couldn’t parse the data."
+          }
+        }
+      }
+    },
+    "Verileri yenilemeyi deneyin." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Versuche, die Daten zu aktualisieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Try refreshing the data."
+          }
+        }
+      }
+    },
+    "Vitir" : {
+      "comment" : "Label under a rakat count: witr, the odd-numbered night prayer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Witr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Witr"
+          }
+        }
+      }
+    },
+    "Yaklaşan Günler" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kommende Tage"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Upcoming Days"
+          }
+        }
+      }
+    },
+    "Yatsı" : {
+      "comment" : "Prayer time name: night prayer (Isha)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ischa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Isha"
+          }
+        }
+      }
+    },
+    "Zamanlama" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeitpunkt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Timing"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

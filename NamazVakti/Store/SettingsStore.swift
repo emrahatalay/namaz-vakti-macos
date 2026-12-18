@@ -32,9 +32,9 @@ enum LockTiming: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .before: return "Vakitten önce"
-        case .atTime: return "Vakit girdiğinde"
-        case .after: return "Vakitten sonra"
+        case .before: return String(localized: "Vakitten önce", comment: "Lock timing option: before the prayer time")
+        case .atTime: return String(localized: "Vakit girdiğinde", comment: "Lock timing option: when the prayer time starts")
+        case .after: return String(localized: "Vakitten sonra", comment: "Lock timing option: after the prayer time")
         }
     }
 }

@@ -1,17 +1,32 @@
-<img src=".github/readme/banner.svg" width="100%" alt="NamazVakti — macOS menu bar app for daily prayer times. The next prayer, always one glance away.">
+<img src=".github/readme/banner.svg" width="100%" alt="Namaz Vakti: macOS menu bar app for daily prayer times (ezan vakti, salah times, Gebetszeiten). The next prayer, always one glance away.">
 
-**A prayer-times app that lives in the macOS menu bar.** The icon's colour moves from green to red as the next prayer approaches, and it starts to blink when less than 45 minutes are left. One click shows the day's six times and a countdown. Times come from Diyanet data via the [ezanvakti.emushaf.net](https://ezanvakti.emushaf.net) API, are cached locally and keep working offline.
+# Namaz Vakti: prayer times for the macOS menu bar
 
-> Native macOS, SwiftUI and SwiftData, no third-party dependencies. The interface is in Turkish.
+**Namaz Vakti** (Prayer Times / Gebetszeiten) is a free, native macOS menu bar app for daily Islamic prayer times (*ezan vakti*, *salah times*): Imsak/Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha. The icon's colour moves from green to red as the next prayer approaches, and it starts to blink when less than 45 minutes are left. One click shows the day's six times and a countdown. Times come from **Diyanet** (Turkish Presidency of Religious Affairs) data via the [ezanvakti.emushaf.net](https://ezanvakti.emushaf.net) API, are cached locally and keep working offline.
+
+> Native macOS, SwiftUI and SwiftData, no third-party dependencies, no tracking, no accounts. Available in **Turkish, English and German**.
 
 ## Features
 
 - **Menu bar icon with urgency colour.** Green when there is plenty of time, red when the next prayer is close.
-- **Blink reminder.** Under 45 minutes the icon blinks, faster as time runs out (from a 4 s cycle down to 1 s). "Namazı kıldım" (I've prayed) silences it until the next prayer. There is no reminder between sunrise and noon, since no prayer is due.
-- **Notifications** per prayer, each switchable, with optional sound and an adjustable "coming up" reminder.
+- **Blink reminder.** Under 45 minutes the icon blinks, faster as time runs out (from a 4 s cycle down to 1 s). "I've prayed" silences it until the next prayer. There is no reminder between sunrise and noon, since no prayer is due.
+- **Prayer notifications** per prayer, each switchable, with optional sound and an adjustable "coming up" reminder.
+- **Prayer lock (optional).** Locks the screen for a set time at, before or after a prayer, with a one-minute warning, a countdown and the rak'at counts for your madhhab (Hanafi, Shafi'i, Maliki, Hanbali). Off by default.
 - **Offline first.** About a month of times is fetched at once and stored with SwiftData. When fewer than three days remain the cache refills itself and past days are pruned.
 - **Location picker** for country, city and district, asked once and changeable in Settings.
 - **Main window** with today's times, Hijri and Gregorian dates and the countdown.
+- **Multilingual:** Turkish (Türkçe), English and German (Deutsch). Follows your system language.
+- **Privacy friendly.** Only the chosen district ID is sent to the times API. No analytics, no accounts, no location access.
+
+## Languages
+
+| Language | Status |
+| --- | --- |
+| Türkçe | source language |
+| English | complete |
+| Deutsch | complete |
+
+Strings live in `NamazVakti/Localizable.xcstrings`. To add a language, add it to the project in Xcode and translate the catalog.
 
 ## Architecture
 
@@ -46,9 +61,9 @@ NamazVaktiApp (composition root)
 | `GET /ilceler/{cityID}` | districts |
 | `GET /vakitler/{districtID}` | about a month of daily times |
 
-## Run it
+## Build and run
 
-macOS 26.5 or later and Xcode 26. Open `NamazVakti.xcodeproj`, choose the **NamazVakti** scheme and press ⌘R. The first launch asks for notification permission and a location.
+Requires macOS 26.5 or later and Xcode 26. Open `NamazVakti.xcodeproj`, choose the **NamazVakti** scheme and press ⌘R. The first launch asks for notification permission and a location (country, city, district).
 
 ---
 

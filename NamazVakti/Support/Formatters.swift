@@ -22,7 +22,8 @@ enum PrayerDateFormatters {
     /// User-facing time, e.g. "17:10".
     static let clock: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "tr_TR")
+        // Prayer times are conventionally shown in 24-hour notation in every language.
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "HH:mm"
         return formatter
     }()

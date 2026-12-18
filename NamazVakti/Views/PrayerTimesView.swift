@@ -19,7 +19,7 @@ private enum SidebarItem: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .times: return "Vakitler"
         case .notifications: return "Bildirimler"
@@ -133,7 +133,7 @@ struct PrayerTimesView: View {
         }
     }
 
-    private func settingsPage<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func settingsPage<Content: View>(_ title: LocalizedStringResource, @ViewBuilder content: () -> Content) -> some View {
         content()
             .scrollContentBackground(.hidden)
             .navigationTitle(title)
@@ -175,10 +175,10 @@ struct PrayerTimesView: View {
                         .foregroundStyle(Color.brandGreen)
                 }
                 if let today = viewModel.today {
-                    Text(today.miladiUzun)
+                    Text(today.longDate)
                         .font(.title3)
                         .foregroundStyle(.secondary)
-                    Text(today.hicriUzun)
+                    Text(today.longHijriDate)
                         .font(.callout)
                         .foregroundStyle(.tertiary)
                 }
@@ -259,8 +259,8 @@ struct PrayerTimesView: View {
 
     // MARK: - Helpers
 
-    private func sectionTitle(_ text: String) -> some View {
-        Text(text.uppercased(with: Locale(identifier: "tr_TR")))
+    private func sectionTitle(_ text: LocalizedStringResource) -> some View {
+        Text(String(localized: text).localizedUppercase)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.secondary)
             .tracking(1)
@@ -298,13 +298,13 @@ private struct UpcomingDayRow: View {
 
     var body: some View {
         HStack {
-            Text(day.miladiUzun)
+            Text(day.longDate)
                 .lineLimit(1)
             Spacer()
             HStack(spacing: 18) {
-                timeColumn("İmsak", day.imsak)
-                timeColumn("Öğle", day.ogle)
-                timeColumn("Akşam", day.aksam)
+                timeColumn(Prayer.imsak.displayName, day.imsak)
+                timeColumn(Prayer.ogle.displayName, day.ogle)
+                timeColumn(Prayer.aksam.displayName, day.aksam)
             }
         }
         .padding(.horizontal, 16)

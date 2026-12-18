@@ -68,6 +68,19 @@ extension PrayerDay {
         return "\(districtID)-\(day)"
     }
 
+    /// Long Gregorian date in the user's language, e.g. "31 Temmuz 2026 Cuma"
+    /// / "Friday, 31 July 2026".
+    var longDate: String {
+        date.formatted(.dateTime.weekday(.wide).day().month(.wide).year())
+    }
+
+    /// Long Hijri date in the user's language. The API only returns Turkish
+    /// text, so Turkish shows it as is; other languages re-render it from the
+    /// parsed day/month/year using localized Islamic month names.
+    var longHijriDate: String {
+        HijriDateText.localized(from: hicriUzun)
+    }
+
     /// The raw "HH:mm" string for a given marker.
     func rawTime(for prayer: Prayer) -> String {
         switch prayer {

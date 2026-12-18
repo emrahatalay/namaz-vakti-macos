@@ -131,10 +131,10 @@ struct LocationPickerView: View {
 
     @ViewBuilder
     private func pickerRow<Content: View>(
-        title: String,
+        title: LocalizedStringResource,
         systemImage: String,
         selection: Binding<String?>,
-        placeholder: String,
+        placeholder: LocalizedStringResource,
         isLoading: Bool,
         isEnabled: Bool,
         @ViewBuilder content: () -> Content

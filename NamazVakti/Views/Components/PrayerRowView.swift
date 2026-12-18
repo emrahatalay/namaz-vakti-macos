@@ -12,7 +12,7 @@ struct PrayerRowView: View {
     let marker: PrayerMarker
     let isActive: Bool
     /// Text of the badge shown on the highlighted row.
-    var badge: String = "Şimdi"
+    var badge: LocalizedStringResource = "Şimdi"
 
     var body: some View {
         HStack(spacing: 12) {

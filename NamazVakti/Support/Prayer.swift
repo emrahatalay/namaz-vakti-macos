@@ -19,10 +19,10 @@ enum Madhhab: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .hanafi: return "Hanefi"
-        case .shafii: return "Şâfiî"
-        case .maliki: return "Mâlikî"
-        case .hanbali: return "Hanbelî"
+        case .hanafi: return String(localized: "Hanefi", comment: "Hanafi school of Islamic law")
+        case .shafii: return String(localized: "Şâfiî", comment: "Shafi'i school of Islamic law")
+        case .maliki: return String(localized: "Mâlikî", comment: "Maliki school of Islamic law")
+        case .hanbali: return String(localized: "Hanbelî", comment: "Hanbali school of Islamic law")
         }
     }
 
@@ -30,11 +30,11 @@ enum Madhhab: String, CaseIterable, Identifiable {
     var note: String {
         switch self {
         case .hanafi:
-            return "Diyanet'in öğrettiği şekilde, sünnetlerin tamamı gösterilir."
+            return String(localized: "Diyanet'in öğrettiği şekilde, sünnetlerin tamamı gösterilir.", comment: "Note under the Hanafi school choice. Diyanet is the Turkish Presidency of Religious Affairs; sunnah are the recommended prayers.")
         case .shafii, .hanbali:
-            return "Müekked (kuvvetli) sünnetler gösterilir. İkindi ve yatsının öncesindeki sünnetler müekked değildir; vitir en az 1 rekâttır, burada 3 gösterilir."
+            return String(localized: "Müekked (kuvvetli) sünnetler gösterilir. İkindi ve yatsının öncesindeki sünnetler müekked değildir; vitir en az 1 rekâttır, burada 3 gösterilir.", comment: "Note under the Shafi'i and Hanbali school choice. Muakkad means emphasised sunnah prayers; witr is the odd-numbered night prayer; rakat is one unit of prayer.")
         case .maliki:
-            return "Sabahın sünneti ve vitir dışında belirli müekked sünnet yoktur; diğer nafileler müstehaptır. Vitir burada 3 rekât (şef' 2 + vitir 1) gösterilir."
+            return String(localized: "Sabahın sünneti ve vitir dışında belirli müekked sünnet yoktur; diğer nafileler müstehaptır. Vitir burada 3 rekât (şef' 2 + vitir 1) gösterilir.", comment: "Note under the Maliki school choice. Witr is the odd-numbered night prayer; rakat is one unit of prayer.")
         }
     }
 }
@@ -50,15 +50,15 @@ enum Prayer: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// Turkish display name.
+    /// Localized display name.
     var displayName: String {
         switch self {
-        case .imsak: return "İmsak"
-        case .gunes: return "Güneş"
-        case .ogle: return "Öğle"
-        case .ikindi: return "İkindi"
-        case .aksam: return "Akşam"
-        case .yatsi: return "Yatsı"
+        case .imsak: return String(localized: "İmsak", comment: "Prayer time name: dawn / start of fasting (Fajr)")
+        case .gunes: return String(localized: "Güneş", comment: "Prayer time name: sunrise")
+        case .ogle: return String(localized: "Öğle", comment: "Prayer time name: noon prayer (Dhuhr)")
+        case .ikindi: return String(localized: "İkindi", comment: "Prayer time name: afternoon prayer (Asr)")
+        case .aksam: return String(localized: "Akşam", comment: "Prayer time name: sunset prayer (Maghrib)")
+        case .yatsi: return String(localized: "Yatsı", comment: "Prayer time name: night prayer (Isha)")
         }
     }
 
@@ -130,10 +130,10 @@ struct RakatPlan: Equatable {
     /// Ordered steps for display, skipping the ones that do not apply.
     var steps: [(count: Int, name: String, isFard: Bool)] {
         var result: [(Int, String, Bool)] = []
-        if sunnahBefore > 0 { result.append((sunnahBefore, "Sünnet", false)) }
-        result.append((fard, "Farz", true))
-        if sunnahAfter > 0 { result.append((sunnahAfter, "Sünnet", false)) }
-        if witr > 0 { result.append((witr, "Vitir", false)) }
+        if sunnahBefore > 0 { result.append((sunnahBefore, String(localized: "Sünnet", comment: "Label under a rakat count: recommended (sunnah) prayer"), false)) }
+        result.append((fard, String(localized: "Farz", comment: "Label under a rakat count: obligatory (fard) prayer"), true))
+        if sunnahAfter > 0 { result.append((sunnahAfter, String(localized: "Sünnet", comment: "Label under a rakat count: recommended (sunnah) prayer"), false)) }
+        if witr > 0 { result.append((witr, String(localized: "Vitir", comment: "Label under a rakat count: witr, the odd-numbered night prayer"), false)) }
         return result
     }
 }

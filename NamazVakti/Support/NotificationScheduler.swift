@@ -62,7 +62,7 @@ final class NotificationScheduler {
                 pending.append((fireDate, makeRequest(
                     identifier: "\(day.dayID)-\(prayer.rawValue)",
                     title: prayer.displayName,
-                    body: "\(prayer.displayName) vakti girdi (\(rawTime)).",
+                    body: String(localized: "\(prayer.displayName) vakti girdi (\(rawTime)).", comment: "Notification body when a prayer time starts. First is the prayer name, second is the clock time."),
                     fireDate: fireDate,
                     withSound: preferences.soundEnabled
                 )))
@@ -72,8 +72,8 @@ final class NotificationScheduler {
                     guard reminderDate > now else { continue }
                     pending.append((reminderDate, makeRequest(
                         identifier: "\(day.dayID)-\(prayer.rawValue)-reminder",
-                        title: "\(prayer.displayName) yaklaşıyor",
-                        body: "\(prayer.displayName) vaktine \(minutes) dakika kaldı (\(rawTime)).",
+                        title: String(localized: "\(prayer.displayName) yaklaşıyor", comment: "Early reminder notification title. The variable is the prayer name."),
+                        body: String(localized: "\(prayer.displayName) vaktine \(minutes) dakika kaldı (\(rawTime)).", comment: "Early reminder notification body. Variables: prayer name, minutes remaining, clock time."),
                         fireDate: reminderDate,
                         withSound: preferences.soundEnabled
                     )))
